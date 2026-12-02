@@ -1,0 +1,19 @@
+model_list:
+  - model_name: job-agent-fast
+    litellm_params:
+      model: gemini/gemini-3.5-flash-lite
+      api_key: os.environ/GEMINI_API_KEY
+
+  - model_name: job-agent-fallback
+    litellm_params:
+      model: gemini/gemini-3.1-flash-lite
+      api_key: os.environ/GEMINI_API_KEY
+
+router_settings:
+  fallbacks:
+    - {"job-agent-fast": ["job-agent-fallback"]}
+  num_retries: 1
+  timeout: 25
+
+litellm_settings:
+  drop_params: true
